@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HAPPY NEW YEAR 2027 - My Baby Egidia ♥</title>
+
+  <!-- Retro Pixel Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       1. BASE RESET & PIXEL ART FOUNDATION
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #070b1a;
+      font-family: 'Press Start 2P', monospace;
+      color: #fff6e5;
+    }
+
+    /* Fullscreen Crisp Pixel Art Canvas */
+    #pixelCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: crosshair;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* ============================================================
+       2. TOP CENTERED HEADER (NON-BLOCKING FOR SKY TAPS)
+       ============================================================ */
+    .top-banner {
+      position: fixed;
+      top: clamp(14px, 3.5vh, 32px);
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      width: 92%;
+      max-width: 700px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .title-main {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(15px, 3.8vw, 28px);
+      line-height: 1.45;
+      color: #ffe885;
+      text-shadow:
+        3px 3px 0 #3b1745,
+        -2px -2px 0 #3b1745,
+        2px -2px 0 #3b1745,
+        -2px 2px 0 #3b1745,
+        0 0 18px rgba(255, 182, 213, 0.55);
+      letter-spacing: 1px;
+      animation: floatGentle 3.6s ease-in-out infinite;
+    }
+
+    .title-sub {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(10px, 2.3vw, 13px);
+      color: #ffb7d5;
+      background: rgba(15, 16, 42, 0.78);
+      padding: 8px 14px;
+      border: 2px solid #ff7eb3;
+      box-shadow:
+        0 0 0 2px #1a1033,
+        4px 4px 0 rgba(0, 0, 0, 0.55),
+        0 0 14px rgba(255, 126, 179, 0.4);
+      text-shadow: 2px 2px 0 #2b0f2e;
+    }
+
+    .hint-pill {
+      margin-top: 10px;
+      font-family: 'VT323', monospace;
+      font-size: clamp(18px, 3.5vw, 22px);
+      color: #dce6ff;
+      text-shadow: 2px 2px 0 #090d1f;
+      letter-spacing: 0.4px;
+    }
+
+    /* ============================================================
+       3. BOTTOM CONTROLS: SINGLE PINK BUTTON + 20PX GAP + HUD ROW
+       ============================================================ */
+    .bottom-controls {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 96%;
+      max-width: 660px;
+      pointer-events: none;
+    }
+
+    .primary-btn-wrap {
+      pointer-events: auto;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Bright Pink 3D Pixel-Art Button */
+    .pink-letter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ff5c93;
+      color: #ffffff;
+      border: 3px solid #a82050;
+      padding: 13px 22px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(10px, 2.5vw, 12px);
+      cursor: pointer;
+      text-shadow: 2px 2px 0 #941944;
+      box-shadow:
+        inset 3px 3px 0 #ffa3c3,
+        inset -3px -3px 0 #d6386e,
+        0 0 0 3px #1a0b24,
+        0 6px 0 #a82050,
+        0 0 22px rgba(255, 92, 147, 0.55);
+      animation: bobButton 2.2s ease-in-out infinite;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .pink-letter-btn:hover {
+      background: #ff73a3;
+      color: #fff8d6;
+    }
+
+    .pink-letter-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 2px 2px 0 #ffa3c3,
+        inset -2px -2px 0 #d6386e,
+        0 0 0 3px #1a0b24,
+        0 2px 0 #a82050;
+    }
+
+    /* Secondary Controls Row */
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      pointer-events: auto;
+      transition: opacity 0.35s ease;
+    }
+
+    .pixel-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(8px, 2vw, 10px);
+      padding: 10px 12px;
+      background: rgba(23, 28, 59, 0.88);
+      color: #f4f7ff;
+      border: 2px solid #7c8ce0;
+      box-shadow:
+        inset -2px -2px 0 #0d1026,
+        inset 2px 2px 0 #2d3669,
+        0 3px 0 #090b1a;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pixel-btn:hover {
+      background: rgba(35, 43, 89, 0.95);
+      border-color: #ffe885;
+      color: #ffe885;
+    }
+
+    .pixel-btn:active {
+      transform: translateY(2px);
+      box-shadow:
+        inset -2px -2px 0 #0d1026,
+        inset 2px 2px 0 #2d3669,
+        0 1px 0 #090b1a;
+    }
+
+    .pixel-btn.active {
+      background: rgba(71, 33, 89, 0.92);
+      border-color: #ff8fab;
+      color: #ffd1e1;
+    }
+
+    /* Clean Screenshot Mode */
+    .clean-mode .top-banner,
+    .clean-mode .primary-btn-wrap,
+    .clean-mode .hud-bar .hide-on-clean {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .clean-mode .hud-bar {
+      justify-content: flex-end;
+      padding-right: 8px;
+    }
+
+    /* ============================================================
+       4. RETRO RPG LOVE LETTER MODAL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 22, 0.78);
+      backdrop-filter: blur(2px);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .rpg-modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #17122e;
+      border: 4px solid #ff9ec4;
+      box-shadow:
+        0 0 0 4px #0a0818,
+        inset 0 0 0 3px #392861,
+        0 14px 36px rgba(0, 0, 0, 0.78);
+      padding: clamp(16px, 4vw, 24px);
+      transform: scale(0.93);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-overlay.open .rpg-modal {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed #4a3975;
+      padding-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(11px, 2.8vw, 15px);
+      color: #ffe885;
+      margin-top: 10px;
+      line-height: 1.5;
+      text-shadow: 2px 2px 0 #2d1442;
+    }
+
+    .letter-body {
+      font-family: 'VT323', monospace;
+      font-size: clamp(21px, 4.5vw, 24px);
+      line-height: 1.75;
+      color: #fff3fa;
+      white-space: pre-wrap;
+      min-height: 160px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 10px;
+      letter-spacing: 0.35px;
+      cursor: pointer;
+      user-select: text;
+      scrollbar-width: thin;
+      scrollbar-color: #ff5c93 #1e183b;
+    }
+
+    /* Custom Pink Pixel Scrollbar */
+    .letter-body::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .letter-body::-webkit-scrollbar-track {
+      background: #1e183b;
+      border: 2px solid #0a0818;
+    }
+
+    .letter-body::-webkit-scrollbar-thumb {
+      background: #ff5c93;
+      border: 2px solid #0a0818;
+      box-shadow: inset 2px 2px 0 #ff9ec0;
+    }
+
+    .letter-body::-webkit-scrollbar-thumb:hover {
+      background: #ff73a3;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 10px;
+      height: 18px;
+      background: #ff8fab;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blinkCursor 0.7s steps(2, start) infinite;
+    }
+
+    .modal-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       5. KEYFRAME ANIMATIONS
+       ============================================================ */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes bobButton {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes blinkCursor {
+      to { visibility: hidden; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Screen 2D Pixel Art Canvas -->
+  <canvas id="pixelCanvas" aria-label="Animasi 2D Pixel Art Happy New Year 2027"></canvas>
+
+  <!-- Top Centered Header (Pointer Events Disabled) -->
+  <header class="top-banner" id="topBanner">
+    <h1 class="title-main">HAPPY NEW YEAR 2027</h1>
+    <div class="title-sub">
+      <span>My Baby Egidia ♥</span>
+    </div>
+    <p class="hint-pill">Tap langitnya sayang buat munculin kembang api</p>
+  </header>
+
+  <!-- Bottom Controls: Single Pink Letter Button + 20px Gap + Secondary Row -->
+  <div class="bottom-controls">
+    <div class="primary-btn-wrap">
+      <button class="pink-letter-btn" id="openLetterBtn" type="button" aria-label="Buka Surat">
+        <span>💌 Buka Surat</span>
+      </button>
+    </div>
+
+    <nav class="hud-bar" aria-label="Kontrol Interaktif">
+      <button class="pixel-btn hide-on-clean" id="fireworkBtn" type="button">🎆 Kembang Api</button>
+      <button class="pixel-btn hide-on-clean" id="musicBtn" type="button">🎵 Musik 8-Bit</button>
+      <button class="pixel-btn" id="cleanBtn" type="button">✨ Bersih</button>
+    </nav>
+  </div>
+
+  <!-- Retro RPG Love Letter Modal -->
+  <div class="modal-overlay" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="rpg-modal">
+      <div class="modal-header">
+        <!-- Pixel Art Bouquet & Heart Icon -->
+        <svg width="64" height="56" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="6" y="0" width="2" height="1" fill="#ff4d79"/>
+          <rect x="9" y="0" width="2" height="1" fill="#ff4d79"/>
+          <rect x="5" y="1" width="7" height="2" fill="#ff4d79"/>
+          <rect x="6" y="1" width="1" height="1" fill="#ffb3c6"/>
+          <rect x="6" y="3" width="5" height="1" fill="#e6396b"/>
+          <rect x="7" y="4" width="3" height="1" fill="#e6396b"/>
+          <rect x="8" y="5" width="1" height="1" fill="#c9184a"/>
+          <rect x="3" y="6" width="3" height="3" fill="#ff8fab"/>
+          <rect x="4" y="7" width="1" height="1" fill="#ffe885"/>
+          <rect x="10" y="6" width="3" height="3" fill="#c77dff"/>
+          <rect x="11" y="7" width="1" height="1" fill="#ffe885"/>
+          <rect x="6" y="7" width="4" height="3" fill="#ff5c8a"/>
+          <rect x="7" y="8" width="2" height="1" fill="#fff0f3"/>
+          <rect x="5" y="9" width="1" height="2" fill="#38b000"/>
+          <rect x="10" y="9" width="1" height="2" fill="#38b000"/>
+          <rect x="7" y="10" width="2" height="3" fill="#2d6a4f"/>
+          <rect x="6" y="11" width="4" height="1" fill="#ffe885"/>
+          <rect x="5" y="12" width="1" height="1" fill="#ffd166"/>
+          <rect x="10" y="12" width="1" height="1" fill="#ffd166"/>
+        </svg>
+        <h2 class="modal-title" id="modalTitle">Untuk My Baby Egidia ♥</h2>
+      </div>
+
+      <div class="letter-body" id="letterText" title="Tap untuk langsung tampilkan semua"></div>
+
+      <div class="modal-actions">
+        <button class="pixel-btn" id="skipTypeBtn" type="button">⏩ Tampilkan Semua</button>
+        <button class="pixel-btn" id="replayLetterBtn" type="button">↺ Ulangi</button>
+        <button class="pixel-btn" id="closeLetterBtn" type="button">✕ Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================
+     * HAPPY NEW YEAR 2027 - 2D PIXEL ART STARRY NIGHT GARDEN
+     * Dedicated to: My Baby Egidia ♥
+     * Self-Contained Single-File HTML5 Canvas + Web Audio API
+     * ============================================================
+     */
+    (function () {
+      'use strict';
+
+      // ------------------------------------------------------------
+      // 1. CANVAS & LOW-RES VIRTUAL PIXEL GRID
+      // ------------------------------------------------------------
+      const canvas = document.getElementById('pixelCanvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      let VW = 320;
+      let VH = 180;
+      let PIXEL_SCALE = 3;
+
+      // Scene Entities
+      let stars = [];
+      let shootingStars = [];
+      let clouds = [];
+      let flowers = [];
+      let fireflies = [];
+      let rockets = [];
+      let particles = [];
+      let floatingHearts = [];
+      let backHillY = [];
+      let frontHillY = [];
+      let grassTufts = [];
+
+      // Timing State
+      let frameCount = 0;
+      let lastTime = 0;
+      let autoFireworkTimer = 0;
+      let nextFireworkDelay = 75;
+      let shootingStarTimer = 140;
+
+      // ------------------------------------------------------------
+      // 2. WEB AUDIO API: WARM 8-BIT MUSIC BOX & RETRO SFX
+      // ------------------------------------------------------------
+      const AudioEngine = {
+        ctx: null,
+        isPlaying: false,
+        intervalId: null,
+        step: 0,
+
+        // Gentle, warm music-box chiptune melody
+        melody: [
+          523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 0,
+          587.33, 739.99, 880.00, 1174.66, 987.77, 880.00, 783.99, 0,
+          523.25, 659.25, 783.99, 1046.50, 987.77, 880.00, 783.99, 659.25,
+          587.33, 659.25, 783.99, 659.25, 523.25, 0, 0, 0
+        ],
+        bass: [
+          261.63, 0, 329.63, 0, 220.00, 0, 261.63, 0,
+          196.00, 0, 246.94, 0, 196.00, 0, 246.94, 0,
+          174.61, 0, 220.00, 0, 196.00, 0, 246.94, 0,
+          146.83, 0, 196.00, 0, 130.81, 0, 0, 0
+        ],
+
+        init() {
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+          } catch (err) {
+            // Gracefully ignore if browser blocks audio
+          }
+        },
+
+        playTone(freq, duration, type, volume) {
+          if (!this.ctx || !freq) return;
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type || 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(volume || 0.05, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (err) {
+            // Ignore transient audio errors
+          }
+        },
+
+        toggleMusic() {
+          this.init();
+          if (!this.ctx) return false;
+
+          if (this.isPlaying) {
+            clearInterval(this.intervalId);
+            this.intervalId = null;
+            this.isPlaying = false;
+          } else {
+            this.isPlaying = true;
+            this.step = 0;
+            this.intervalId = setInterval(() => {
+              if (!this.isPlaying) return;
+              const idx = this.step % this.melody.length;
+              this.playTone(this.melody[idx], 0.36, 'triangle', 0.055);
+              if (this.bass[idx]) {
+                this.playTone(this.bass[idx], 0.48, 'sine', 0.04);
+              }
+              this.step++;
+            }, 340);
+          }
+          return this.isPlaying;
+        },
+
+        sfxFireworkPop() {
+          if (!this.isPlaying || !this.ctx) return;
+          this.playTone(580 + Math.random() * 260, 0.12, 'square', 0.02);
+          setTimeout(() => {
+            this.playTone(880 + Math.random() * 320, 0.16, 'triangle', 0.022);
+          }, 45);
+        },
+
+        sfxBloom() {
+          if (!this.isPlaying || !this.ctx) return;
+          this.playTone(523.25, 0.1, 'triangle', 0.04);
+          setTimeout(() => this.playTone(659.25, 0.12, 'triangle', 0.04), 60);
+          setTimeout(() => this.playTone(783.99, 0.16, 'triangle', 0.04), 120);
+        },
+
+        sfxTypeBlip() {
+          if (!this.isPlaying || !this.ctx) return;
+          this.playTone(740 + Math.random() * 80, 0.04, 'triangle', 0.014);
+        }
+      };
+
+      // ------------------------------------------------------------
+      // 3. PIXEL ART SPRITE MATRICES
+      // ------------------------------------------------------------
+      const MOON_SPRITE = [
+        '   111   ',
+        '  12211  ',
+        ' 1221    ',
+        '1221     ',
+        '1221     ',
+        '1221     ',
+        ' 1221  1 ',
+        '  12211  ',
+        '   111   '
+      ];
+
+      const HEART_SPRITE = [
+        ' 1 1 ',
+        '12111',
+        '11111',
+        ' 111 ',
+        '  1  '
+      ];
+
+      // 5 Flower Varieties: Rose, Pink Blossom, Soft Yellow, Lavender, Sky Blue
+      const FLOWER_SPRITES = [
+        // 1. Rose
+        {
+          colors: { '1': '#e6396b', '2': '#ff8fab', '3': '#fff0f3' },
+          grid: [
+            ' 121 ',
+            '12321',
+            '12121',
+            ' 111 ',
+            '  1  '
+          ]
+        },
+        // 2. Pink Blossom
+        {
+          colors: { '1': '#ff75a0', '2': '#ffc2d1', '3': '#ffe885' },
+          grid: [
+            ' 2 2 ',
+            '21312',
+            ' 131 ',
+            '21 12',
+            '     '
+          ]
+        },
+        // 3. Soft Yellow Daisy
+        {
+          colors: { '1': '#ffd166', '2': '#fff0a8', '3': '#ffffff' },
+          grid: [
+            '  2  ',
+            ' 232 ',
+            '23132',
+            ' 232 ',
+            '  2  '
+          ]
+        },
+        // 4. Lavender Sprig
+        {
+          colors: { '1': '#9d4edd', '2': '#c77dff', '3': '#e0aaff' },
+          grid: [
+            '  3  ',
+            ' 232 ',
+            '  1  ',
+            ' 212 ',
+            '  1  '
+          ]
+        },
+        // 5. Sky Blue Forget-Me-Not
+        {
+          colors: { '1': '#4ea8de', '2': '#90e0ef', '3': '#ffe885' },
+          grid: [
+            ' 2 2 ',
+            '21312',
+            ' 131 ',
+            '21 12',
+            '     '
+          ]
+        }
+      ];
+
+      function drawSprite(sprite, x, y, colorMap) {
+        const px = Math.floor(x);
+        const py = Math.floor(y);
+        for (let row = 0; row < sprite.length; row++) {
+          const line = sprite[row];
+          for (let col = 0; col < line.length; col++) {
+            const ch = line[col];
+            if (ch !== ' ' && colorMap[ch]) {
+              ctx.fillStyle = colorMap[ch];
+              ctx.fillRect(px + col, py + row, 1, 1);
+            }
+          }
+        }
+      }
+
+      // ------------------------------------------------------------
+      // 4. RESPONSIVE CANVAS & SCENE INITIALIZATION
+      // ------------------------------------------------------------
+      function resizeCanvas() {
+        const w = window.innerWidth || 360;
+        const h = window.innerHeight || 640;
+
+        const minDim = Math.min(w, h);
+        if (minDim < 420) {
+          PIXEL_SCALE = 2;
+        } else if (minDim < 760) {
+          PIXEL_SCALE = 3;
+        } else {
+          PIXEL_SCALE = 4;
+        }
+
+        VW = Math.max(120, Math.ceil(w / PIXEL_SCALE));
+        VH = Math.max(120, Math.ceil(h / PIXEL_SCALE));
+
+        canvas.width = VW;
+        canvas.height = VH;
+        ctx.imageSmoothingEnabled = false;
+
+        buildSceneGeometry();
+      }
+
+      function buildSceneGeometry() {
+        // 1. Layered Pixel Grass Hills
+        backHillY = [];
+        frontHillY = [];
+        const horizonBase = Math.floor(VH * 0.78);
+        const frontBase = Math.floor(VH * 0.85);
+
+        for (let x = 0; x < VW; x++) {
+          const t = x / VW;
+          const by = horizonBase + Math.round(Math.sin(t * Math.PI * 2.2 + 0.5) * 7 + Math.cos(t * Math.PI * 4.5) * 3);
+          const fy = frontBase + Math.round(Math.sin(t * Math.PI * 2.6 + 2.1) * 5 + Math.cos(t * Math.PI * 5.2) * 2);
+          backHillY.push(by);
+          frontHillY.push(fy);
+        }
+
+        // 2. Twinkling Pixel Stars
+        stars = [];
+        const starCount = Math.floor((VW * VH) / 340);
+        const starPalette = ['#ffffff', '#fff4cc', '#cfe2ff', '#ffd6e8', '#b8e0ff'];
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.floor(Math.random() * VW),
+            y: Math.floor(Math.random() * (VH * 0.74)),
+            color: starPalette[Math.floor(Math.random() * starPalette.length)],
+            type: Math.random() < 0.14 ? 'cross' : (Math.random() < 0.3 ? 'big' : 'dot'),
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.03 + Math.random() * 0.06
+          });
+        }
+
+        // 3. Drifting Dark Pixel Clouds
+        clouds = [];
+        const cloudCount = Math.max(3, Math.floor(VW / 95));
+        for (let i = 0; i < cloudCount; i++) {
+          clouds.push({
+            x: Math.random() * VW,
+            y: Math.floor(VH * (0.18 + Math.random() * 0.34)),
+            w: 22 + Math.floor(Math.random() * 20),
+            speed: 0.03 + Math.random() * 0.04
+          });
+        }
+
+        // 4. Grass Tufts
+        grassTufts = [];
+        for (let x = 2; x < VW - 2; x += 3) {
+          if (Math.random() < 0.65) {
+            grassTufts.push({
+              x: x,
+              y: frontHillY[x] + Math.floor(Math.random() * Math.max(2, VH - frontHillY[x] - 2)),
+              h: 2 + Math.floor(Math.random() * 2),
+              color: Math.random() < 0.5 ? '#1f4f3e' : '#2a6b52'
+            });
+          }
+        }
+
+        // 5. Initial Pixel Flower Garden
+        flowers = [];
+        const flowerCount = Math.max(20, Math.floor(VW / 7));
+        for (let i = 0; i < flowerCount; i++) {
+          const fx = 6 + Math.floor(Math.random() * Math.max(10, VW - 12));
+          const minY = frontHillY[Math.min(fx, VW - 1)] + 2;
+          const fy = Math.min(VH - 5, minY + Math.floor(Math.random() * Math.max(4, VH - minY - 4)));
+          spawnFlower(fx, fy, false);
+        }
+
+        // 6. Floating Glowing Pixel Fireflies
+        fireflies = [];
+        const fireflyCount = Math.max(10, Math.floor(VW / 22));
+        for (let i = 0; i < fireflyCount; i++) {
+          fireflies.push({
+            x: Math.random() * VW,
+            y: VH * 0.68 + Math.random() * (VH * 0.25),
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: (Math.random() - 0.5) * 0.12,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      // ------------------------------------------------------------
+      // 5. INTERACTIVE SPAWNERS (FLOWERS, FIREWORKS, HEARTS)
+      // ------------------------------------------------------------
+      function spawnFlower(x, y, withBloomAnim) {
+        const type = Math.floor(Math.random() * FLOWER_SPRITES.length);
+        flowers.push({
+          x: Math.floor(x),
+          y: Math.floor(y),
+          type: type,
+          stemHeight: 4 + Math.floor(Math.random() * 5),
+          phase: Math.random() * Math.PI * 2,
+          bloomProgress: withBloomAnim ? 0 : 1
+        });
+        flowers.sort((a, b) => a.y - b.y);
+
+        if (withBloomAnim) {
+          AudioEngine.sfxBloom();
+          for (let i = 0; i < 6; i++) {
+            particles.push({
+              x: x,
+              y: y - 4,
+              vx: (Math.random() - 0.5) * 0.7,
+              vy: -0.4 - Math.random() * 0.5,
+              life: 24 + Math.random() * 14,
+              maxLife: 38,
+              color: Math.random() < 0.5 ? '#ffe885' : '#ffb3c6',
+              gravity: 0.015
+            });
+          }
+        }
+      }
+
+      function launchFirework(targetX, targetY, forcedPattern) {
+        const startX = targetX + (Math.random() - 0.5) * 24;
+        const startY = VH * 0.84;
+        const patterns = ['heart', 'flower', 'starburst'];
+        const pattern = forcedPattern || patterns[Math.floor(Math.random() * patterns.length)];
+
+        rockets.push({
+          x: startX,
+          y: startY,
+          tx: targetX,
+          ty: targetY,
+          vx: (targetX - startX) / 26,
+          vy: (targetY - startY) / 26,
+          pattern: pattern,
+          trail: [],
+          color: pattern === 'heart' ? '#ff5c8a' : (pattern === 'flower' ? '#ffe885' : '#90e0ef')
+        });
+      }
+
+      function explodeFirework(x, y, pattern) {
+        AudioEngine.sfxFireworkPop();
+
+        const palettes = {
+          heart: ['#ff4d79', '#ff8fab', '#ffc2d1', '#fff0f3', '#ffe885'],
+          flower: ['#ffe885', '#ff99c8', '#c77dff', '#90e0ef', '#ffffff'],
+          starburst: ['#ffe885', '#ff758f', '#80ed99', '#90e0ef', '#e0aaff']
+        };
+        const pal = palettes[pattern] || palettes.starburst;
+
+        if (pattern === 'heart') {
+          const count = 34;
+          for (let i = 0; i < count; i++) {
+            const t = (i / count) * Math.PI * 2;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const speed = 0.085;
+            particles.push({
+              x: x,
+              y: y,
+              vx: hx * speed,
+              vy: hy * speed,
+              life: 48 + Math.random() * 18,
+              maxLife: 66,
+              color: pal[i % pal.length],
+              gravity: 0.012
+            });
+          }
+          for (let i = 0; i < 10; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 0.25 + Math.random() * 0.45;
+            particles.push({
+              x: x,
+              y: y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              life: 32 + Math.random() * 14,
+              maxLife: 46,
+              color: '#ffffff',
+              gravity: 0.01
+            });
+          }
+        } else if (pattern === 'flower') {
+          const count = 42;
+          for (let i = 0; i < count; i++) {
+            const theta = (i / count) * Math.PI * 2;
+            const r = 0.7 + 0.85 * Math.abs(Math.cos(2.5 * theta));
+            particles.push({
+              x: x,
+              y: y,
+              vx: Math.cos(theta) * r * 1.15,
+              vy: Math.sin(theta) * r * 1.15,
+              life: 46 + Math.random() * 16,
+              maxLife: 62,
+              color: pal[i % pal.length],
+              gravity: 0.014
+            });
+          }
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2;
+            particles.push({
+              x: x,
+              y: y,
+              vx: Math.cos(a) * 0.35,
+              vy: Math.sin(a) * 0.35,
+              life: 38,
+              maxLife: 38,
+              color: '#ffe885',
+              gravity: 0.008
+            });
+          }
+        } else {
+          const count = 30;
+          for (let i = 0; i < count; i++) {
+            const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+            const spd = 0.85 + Math.random() * 0.85;
+            particles.push({
+              x: x,
+              y: y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              life: 42 + Math.random() * 18,
+              maxLife: 60,
+              color: pal[i % pal.length],
+              gravity: 0.018
+            });
+          }
+        }
+      }
+
+      function spawnFloatingHeart(x, y) {
+        floatingHearts.push({
+          x: x,
+          y: y,
+          vy: -0.22 - Math.random() * 0.18,
+          phase: Math.random() * Math.PI * 2,
+          life: 90 + Math.random() * 40,
+          maxLife: 130,
+          color: Math.random() < 0.5 ? '#ff5c8a' : '#ff8fab'
+        });
+      }
+
+      function launchCelebrationVolley() {
+        const patterns = ['heart', 'flower', 'heart', 'flower', 'starburst'];
+        patterns.forEach((pat, idx) => {
+          setTimeout(() => {
+            const tx = VW * (0.18 + Math.random() * 0.64);
+            const ty = VH * (0.18 + Math.random() * 0.34);
+            launchFirework(tx, ty, pat);
+          }, idx * 220);
+        });
+      }
+
+      // ------------------------------------------------------------
+      // 6. RENDERING PIPELINE (PURE CRISP 2D PIXEL ART)
+      // ------------------------------------------------------------
+      function drawStarrySky() {
+        const bands = [
+          { stop: 0.00, color: '#070b1a' },
+          { stop: 0.24, color: '#0d142e' },
+          { stop: 0.46, color: '#161c40' },
+          { stop: 0.64, color: '#232352' },
+          { stop: 0.78, color: '#342a61' }
+        ];
+
+        for (let i = 0; i < bands.length; i++) {
+          const yStart = Math.floor(bands[i].stop * VH);
+          const yEnd = i < bands.length - 1 ? Math.floor(bands[i + 1].stop * VH) : VH;
+          ctx.fillStyle = bands[i].color;
+          ctx.fillRect(0, yStart, VW, yEnd - yStart);
+
+          // Subtle pixel dithering between sky bands
+          if (i < bands.length - 1) {
+            ctx.fillStyle = bands[i + 1].color;
+            for (let x = 0; x < VW; x += 2) {
+              ctx.fillRect(x, yEnd - 2, 1, 1);
+              ctx.fillRect(x + 1, yEnd - 1, 1, 1);
+            }
+          }
+        }
+
+        // Twinkling Stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const twinkle = Math.sin(frameCount * s.speed + s.phase);
+          if (twinkle < -0.55) continue;
+
+          ctx.fillStyle = s.color;
+          if (s.type === 'dot') {
+            ctx.fillRect(s.x, s.y, 1, 1);
+          } else if (s.type === 'big') {
+            ctx.fillRect(s.x, s.y, twinkle > 0.3 ? 2 : 1, 1);
+          } else if (s.type === 'cross') {
+            ctx.fillRect(s.x, s.y, 1, 1);
+            if (twinkle > 0.1) {
+              ctx.fillRect(s.x - 1, s.y, 1, 1);
+              ctx.fillRect(s.x + 1, s.y, 1, 1);
+              ctx.fillRect(s.x, s.y - 1, 1, 1);
+              ctx.fillRect(s.x, s.y + 1, 1, 1);
+            }
+          }
+        }
+
+        // Glowing Pixel Crescent Moon (Top Right)
+        const moonX = Math.floor(VW * 0.82);
+        const moonY = Math.floor(VH * 0.14);
+        ctx.fillStyle = 'rgba(255, 238, 160, 0.08)';
+        ctx.fillRect(moonX - 4, moonY - 3, 17, 15);
+        ctx.fillStyle = 'rgba(255, 238, 160, 0.13)';
+        ctx.fillRect(moonX - 2, moonY - 1, 13, 11);
+
+        drawSprite(MOON_SPRITE, moonX, moonY, {
+          '1': '#ffe082',
+          '2': '#fff8d6'
+        });
+
+        // Occasional Shooting Stars
+        shootingStarTimer--;
+        if (shootingStarTimer <= 0) {
+          shootingStarTimer = 170 + Math.floor(Math.random() * 210);
+          shootingStars.push({
+            x: Math.random() * (VW * 0.7) + VW * 0.15,
+            y: Math.random() * (VH * 0.25) + 6,
+            vx: -1.8 - Math.random() * 0.8,
+            vy: 0.75 + Math.random() * 0.4,
+            life: 24
+          });
+        }
+
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life--;
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(Math.floor(st.x), Math.floor(st.y), 2, 1);
+          ctx.fillStyle = '#ffe885';
+          ctx.fillRect(Math.floor(st.x - st.vx * 1.5), Math.floor(st.y - st.vy * 1.5), 1, 1);
+          ctx.fillStyle = 'rgba(255, 232, 133, 0.45)';
+          ctx.fillRect(Math.floor(st.x - st.vx * 3), Math.floor(st.y - st.vy * 3), 1, 1);
+
+          if (st.life <= 0) shootingStars.splice(i, 1);
+        }
+
+        // Drifting Dark Pixel Clouds
+        for (let i = 0; i < clouds.length; i++) {
+          const c = clouds[i];
+          c.x += c.speed;
+          if (c.x > VW + 10) c.x = -c.w - 10;
+
+          const cx = Math.floor(c.x);
+          const cy = c.y;
+          ctx.fillStyle = 'rgba(42, 34, 82, 0.55)';
+          ctx.fillRect(cx + 3, cy, c.w - 6, 3);
+          ctx.fillRect(cx, cy + 2, c.w, 3);
+          ctx.fillStyle = 'rgba(65, 51, 117, 0.45)';
+          ctx.fillRect(cx + 5, cy - 2, Math.floor(c.w * 0.55), 2);
+        }
+      }
+
+      function drawMeadowAndFlowers() {
+        // Back Hill
+        ctx.fillStyle = '#0e2426';
+        for (let x = 0; x < VW; x++) {
+          ctx.fillRect(x, backHillY[x], 1, VH - backHillY[x]);
+        }
+
+        // Front Hill
+        ctx.fillStyle = '#15362e';
+        for (let x = 0; x < VW; x++) {
+          ctx.fillRect(x, frontHillY[x], 1, VH - frontHillY[x]);
+          ctx.fillStyle = '#225444';
+          ctx.fillRect(x, frontHillY[x], 1, 1);
+          ctx.fillStyle = '#15362e';
+        }
+
+        // Grass Tufts
+        for (let i = 0; i < grassTufts.length; i++) {
+          const g = grassTufts[i];
+          ctx.fillStyle = g.color;
+          ctx.fillRect(g.x, g.y - g.h, 1, g.h);
+        }
+
+        // Gently Swaying Pixel Flowers
+        for (let i = 0; i < flowers.length; i++) {
+          const f = flowers[i];
+          if (f.bloomProgress < 1) {
+            f.bloomProgress = Math.min(1, f.bloomProgress + 0.08);
+          }
+
+          const sway = Math.round(Math.sin(frameCount * 0.045 + f.phase) * 0.8);
+          const currentStem = Math.max(1, Math.floor(f.stemHeight * f.bloomProgress));
+
+          ctx.fillStyle = '#2d8a4e';
+          for (let s = 0; s < currentStem; s++) {
+            const sx = f.x + (s > currentStem / 2 ? sway : 0);
+            ctx.fillRect(sx, f.y - s, 1, 1);
+          }
+
+          if (currentStem >= 3) {
+            ctx.fillStyle = '#40b868';
+            ctx.fillRect(f.x + (f.phase > 3 ? 1 : -1), f.y - 2, 1, 1);
+          }
+
+          if (f.bloomProgress > 0.5) {
+            const spec = FLOWER_SPRITES[f.type];
+            drawSprite(spec.grid, f.x - 2 + sway, f.y - currentStem - 4, spec.colors);
+          }
+        }
+
+        // Glowing Pixel Fireflies
+        for (let i = 0; i < fireflies.length; i++) {
+          const ff = fireflies[i];
+          ff.x += ff.vx + Math.sin(frameCount * 0.03 + ff.phase) * 0.08;
+          ff.y += ff.vy + Math.cos(frameCount * 0.025 + ff.phase) * 0.06;
+
+          if (ff.x < 2) ff.x = VW - 3;
+          if (ff.x > VW - 2) ff.x = 3;
+          if (ff.y < VH * 0.65) ff.vy = Math.abs(ff.vy);
+          if (ff.y > VH - 6) ff.vy = -Math.abs(ff.vy);
+
+          const glow = Math.sin(frameCount * 0.09 + ff.phase);
+          if (glow > -0.2) {
+            const fx = Math.floor(ff.x);
+            const fy = Math.floor(ff.y);
+            ctx.fillStyle = 'rgba(255, 240, 130, 0.32)';
+            ctx.fillRect(fx - 1, fy - 1, 3, 3);
+            ctx.fillStyle = '#fff59d';
+            ctx.fillRect(fx, fy, 1, 1);
+          }
+        }
+      }
+
+      function updateAndDrawFireworks() {
+        // Auto-launch periodic fireworks
+        autoFireworkTimer++;
+        if (autoFireworkTimer >= nextFireworkDelay) {
+          autoFireworkTimer = 0;
+          nextFireworkDelay = 68 + Math.floor(Math.random() * 58);
+          const tx = VW * (0.16 + Math.random() * 0.68);
+          const ty = VH * (0.16 + Math.random() * 0.36);
+          launchFirework(tx, ty);
+        }
+
+        // Rockets & Trails
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 6) r.trail.shift();
+
+          r.x += r.vx;
+          r.y += r.vy;
+
+          for (let t = 0; t < r.trail.length; t++) {
+            ctx.fillStyle = t === r.trail.length - 1 ? '#ffffff' : r.color;
+            ctx.fillRect(Math.floor(r.trail[t].x), Math.floor(r.trail[t].y), 1, 1);
+          }
+
+          const dist = Math.hypot(r.tx - r.x, r.ty - r.y);
+          if (dist < 4 || r.y <= r.ty) {
+            explodeFirework(r.x, r.y, r.pattern);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Explosion Particles with Gravity & Fading
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.985;
+          p.vy *= 0.985;
+          p.life--;
+
+          if (p.life > 12 || frameCount % 2 === 0) {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(Math.floor(p.x), Math.floor(p.y), 1, 1);
+          }
+
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        // Tiny Rising Pixel Hearts
+        if (frameCount % 65 === 0 && floatingHearts.length < 10) {
+          spawnFloatingHeart(VW * (0.1 + Math.random() * 0.8), VH * 0.86);
+        }
+
+        for (let i = floatingHearts.length - 1; i >= 0; i--) {
+          const h = floatingHearts[i];
+          h.y += h.vy;
+          h.x += Math.sin(frameCount * 0.05 + h.phase) * 0.14;
+          h.life--;
+
+          if (h.life > 18 || frameCount % 2 === 0) {
+            drawSprite(HEART_SPRITE, h.x - 2, h.y - 2, {
+              '1': h.color,
+              '2': '#fff0f3'
+            });
+          }
+
+          if (h.life <= 0) floatingHearts.splice(i, 1);
+        }
+      }
+
+      // ------------------------------------------------------------
+      // 7. MAIN ANIMATION LOOP
+      // ------------------------------------------------------------
+      function animate(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const delta = timestamp - lastTime;
+
+        if (delta >= 14) {
+          lastTime = timestamp;
+          frameCount++;
+
+          drawStarrySky();
+          updateAndDrawFireworks();
+          drawMeadowAndFlowers();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      // ------------------------------------------------------------
+      // 8. CANVAS POINTER INTERACTION
+      // ------------------------------------------------------------
+      const letterModal = document.getElementById('letterModal');
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.target !== canvas || letterModal.classList.contains('open')) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const vx = Math.floor(((e.clientX - rect.left) / rect.width) * VW);
+        const vy = Math.floor(((e.clientY - rect.top) / rect.height) * VH);
+
+        const safeX = Math.max(0, Math.min(VW - 1, vx));
+        const hillLine = frontHillY[safeX] || Math.floor(VH * 0.84);
+
+        if (vy >= hillLine - 2) {
+          spawnFlower(safeX, Math.min(VH - 4, vy + 2), true);
+          spawnFloatingHeart(safeX, vy - 6);
+        } else {
+          launchFirework(safeX, Math.max(12, vy));
+          spawnFloatingHeart(safeX, vy);
+        }
+      });
+
+      // ------------------------------------------------------------
+      // 9. LOVE LETTER MODAL & TYPEWRITER EFFECT
+      // ------------------------------------------------------------
+      const LETTER_PARAGRAPHS = [
+        "Hai My Baby Egidia,",
+        "Happy New Year 2027, sayang.",
+        "Honestly ak masih ga nyangka kita udah sampai di ujung 2026 bareng bareng hehe. Kalau diinget inget lagi, tahun ini beneran penuh ups and downs banget mwehe. Ada hari-hari yang capek banget, stres sama urusan masing-masing, random overthinking tengah malem, sampai momen di mana rasanya pengen hilang aja dri dunia ini. Tapi somehow, setiap kali inget km dan call km, semuanya jadi kerasa jauh lebih ringan.",
+        "Thank you so much ya udah mau nemenin aku sepanjang 2026, bukan cuma pas lagi seneng senengnya doang, tapi juga pas aku lagi di fase paling capek, paling berantakan, atau lagi nggak jelas mood nya. I really appreciate every single thing you did for me. Dari hal-hal kecil kayak ngingetin makan, ngebeliin ak obat/makanan waktj sakit, dengerin aku yapping tengah malem soal hal nggak penting, ketawa bareng walaupun hal kecil, sampai sabar ngadepin aku yang kadang masih keras kepala.",
+        "Kadang aku mikir, aku beruntung banget sih bisa punya kamu. Kamu tuh bukan cuma pacar, tapi literally my safe space dan orang pertama yang selalu kepikiran tiap ada kejadian apa pun, mau itu kabar baik, hal lucu, atau sekadar pengen ngeluh soal hari yang berat. Even on the quiet days, just knowing you're there udah cukup banget buat bikin hati tenang.",
+        "Maaf ya kalau selama 2026 kemarin aku masih banyak kurangnya, kadang masih bikin kamu kesel, kurang peka, atau belum selalu bisa ngasih yang terbaik. Kita berdua sma sama masih belajar, an thank you banget udah mau stay, sabar, dan terus milih buat jalan bareng aku.",
+        "Di 2027 ini, aku cuma pengen hari-hari kita lebih lembut, lebih banyak ketawanya, lebih banyak wins yang bisa kita rayain bareng, dan makin banyak kenangan seru yang kita bikin. Whatever 2027 throws at us, let's face it together, okay? Aku bakal terus belajar jadi versi yang lebih baik buat kamu, dan bakal terus milih kamu setiap hari.",
+        "Thank you for being my favorite part of 2026, baby. Let's make 2027 even better.",
+        "I love you so much, Egidia. Always."
+      ];
+
+      const LETTER_MESSAGE = LETTER_PARAGRAPHS.join("\n\n");
+
+      const letterTextEl = document.getElementById('letterText');
+      const skipTypeBtn = document.getElementById('skipTypeBtn');
+      let typingTimer = null;
+      let typingIndex = 0;
+      let isTyping = false;
+      let userScrolledUp = false;
+
+      letterTextEl.addEventListener('scroll', () => {
+        const distFromBottom = letterTextEl.scrollHeight - letterTextEl.scrollTop - letterTextEl.clientHeight;
+        userScrolledUp = distFromBottom > 24;
+      });
+
+      function revealFullLetter() {
+        if (!isTyping) return;
+        clearInterval(typingTimer);
+        typingTimer = null;
+        isTyping = false;
+        typingIndex = LETTER_MESSAGE.length;
+        letterTextEl.textContent = LETTER_MESSAGE;
+        skipTypeBtn.style.display = 'none';
+      }
+
+      function startTypewriter() {
+        clearInterval(typingTimer);
+        typingIndex = 0;
+        isTyping = true;
+        userScrolledUp = false;
+        skipTypeBtn.style.display = 'inline-flex';
+        letterTextEl.scrollTop = 0;
+        letterTextEl.innerHTML = '<span class="cursor-blink"></span>';
+
+        typingTimer = setInterval(() => {
+          if (typingIndex < LETTER_MESSAGE.length) {
+            typingIndex++;
+            const current = LETTER_MESSAGE.slice(0, typingIndex);
+            letterTextEl.innerHTML = current + '<span class="cursor-blink"></span>';
+            if (!userScrolledUp) {
+              letterTextEl.scrollTop = letterTextEl.scrollHeight;
+            }
+            if (typingIndex % 5 === 0) AudioEngine.sfxTypeBlip();
+          } else {
+            clearInterval(typingTimer);
+            typingTimer = null;
+            isTyping = false;
+            skipTypeBtn.style.display = 'none';
+          }
+        }, 18);
+      }
+
+      function openLetter(e) {
+        if (e) e.stopPropagation();
+        letterModal.classList.add('open');
+        startTypewriter();
+      }
+
+      function closeLetter(e) {
+        if (e) e.stopPropagation();
+        letterModal.classList.remove('open');
+        clearInterval(typingTimer);
+        isTyping = false;
+      }
+
+      // ------------------------------------------------------------
+      // 10. UI BUTTON BINDINGS & WINDOW ONLOAD BOOTSTRAP
+      // ------------------------------------------------------------
+      const openLetterBtn = document.getElementById('openLetterBtn');
+      const closeLetterBtn = document.getElementById('closeLetterBtn');
+      const replayLetterBtn = document.getElementById('replayLetterBtn');
+      const fireworkBtn = document.getElementById('fireworkBtn');
+      const musicBtn = document.getElementById('musicBtn');
+      const cleanBtn = document.getElementById('cleanBtn');
+
+      openLetterBtn.addEventListener('click', openLetter);
+      closeLetterBtn.addEventListener('click', closeLetter);
+      replayLetterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startTypewriter();
+      });
+      skipTypeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        revealFullLetter();
+      });
+      letterTextEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        revealFullLetter();
+      });
+
+      letterModal.addEventListener('click', (e) => {
+        if (e.target === letterModal) closeLetter(e);
+      });
+
+      fireworkBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        launchCelebrationVolley();
+      });
+
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const playing = AudioEngine.toggleMusic();
+        musicBtn.textContent = playing ? '🎵 Musik 8-Bit: ON' : '🎵 Musik 8-Bit';
+        musicBtn.classList.toggle('active', playing);
+      });
+
+      cleanBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isClean = document.body.classList.toggle('clean-mode');
+        cleanBtn.textContent = isClean ? '👁️ Tampilkan' : '✨ Bersih';
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      function startApp() {
+        resizeCanvas();
+        setTimeout(() => launchCelebrationVolley(), 350);
+        requestAnimationFrame(animate);
+      }
+
+      if (document.readyState === 'complete') {
+        startApp();
+      } else {
+        window.addEventListener('load', startApp);
+      }
+    })();
+  </script>
+</body>
+</html>
